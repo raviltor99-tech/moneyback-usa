@@ -87,5 +87,5 @@ app.patch('/api/owner/requests/:id',requireOwner,(req,res)=>{
  const status=clean(req.body.status); if(!['New','In review','Completed','Closed'].includes(status)) return res.status(400).json({error:'Invalid status.'});
  const result=db.prepare('UPDATE requests SET status=? WHERE id=?').run(status,Number(req.params.id)); if(!result.changes)return res.status(404).json({error:'Request not found.'});res.json({ok:true});
 });
-app.get('*',(req,res)=>res.sendFile(path.join(__dirname,'public','index.html')));
+app.get('*',(req,res)=>res.sendFile(path.join(__dirname,'index.html')));
 app.listen(PORT,()=>console.log(`MoneyBack USA running on port ${PORT}`));
